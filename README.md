@@ -3,9 +3,9 @@
 Aplikasi web manajemen perpustakaan kampus berbasis Laravel yang dikembangkan untuk memenuhi tugas praktikum mata kuliah **Pemrograman Web 2** (Pertemuan 14 – 19).
 
 ## Identitas Mahasiswa
-* **Nama:** Muhammad Rafly Farella
-* **NIM:** 231011400901
-* **Kelas:** 06TPLP017
+* **Nama:** Muhammad Tegar Nugraha
+* **NIM:** 231011402768
+* **Kelas:** 07TPLP017
 * **Program Studi:** Teknik Informatika – Universitas Pamulang
 
 ## Daftar Fitur per Pertemuan
@@ -30,5 +30,4 @@ Aplikasi web manajemen perpustakaan kampus berbasis Laravel yang dikembangkan un
 ## Cara Menjalankan Proyek di Lokal
 1. Clone repositori ini:
    ```bash
-  git clone https://github.com/raflyfarella1-dev/perpus-kampus.git
-   cd perpus-kampus
+  git clone https://github.com/TegarNugrahaa/tugas_pemrog2_tegar_ptm18.git
