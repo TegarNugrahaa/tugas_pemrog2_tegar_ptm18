@@ -30,5 +30,5 @@ Aplikasi web manajemen perpustakaan kampus berbasis Laravel yang dikembangkan un
 ## Cara Menjalankan Proyek di Lokal
 1. Clone repositori ini:
    ```bash
-   git clone [https://github.com/USERNAME_GITHUB_KAMU/perpus-kampus.git](https://github.com/USERNAME_GITHUB_KAMU/perpus-kampus.git)
+  git clone https://github.com/raflyfarella1-dev/perpus-kampus.git
    cd perpus-kampus
