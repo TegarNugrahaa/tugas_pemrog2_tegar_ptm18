@@ -2,22 +2,208 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Katalog Buku RESTful API</title>
     <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 35px; }
-        .card { max-width: 860px; margin: auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        .header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 12px; }
-        .badge-ok { background: #27ae60; color: #fff; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: bold; }
-        .alert { display: none; padding: 10px 14px; border-radius: 6px; font-size: 13px; margin-top: 14px; }
-        .alert-sukses { background: #d4edda; color: #155724; }
-        .alert-error { background: #f8d7da; color: #721c24; }
-        .form-row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-        .form-row input { flex: 1; min-width: 140px; padding: 9px; border: 1px solid #ccc; border-radius: 6px; }
-        .btn-simpan { background: #3498db; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
-        th { background: #2c3e50; color: #fff; text-align: left; padding: 10px; }
-        td { padding: 10px; border-bottom: 1px solid #eee; }
-        .btn-hapus { background: #e74c3c; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        :root {
+            --bg: #eef3f9;
+            --surface: #ffffff;
+            --ink: #0f2a47;
+            --muted: #5a6f87;
+            --line: #d3dde9;
+            --soft: #f5f8fc;
+            --accent: #1d5fa8;
+            --accent-dark: #174a85;
+            --navy: #17375e;
+            --ok-bg: #e3f3ea;
+            --ok-ink: #17603a;
+            --err-bg: #fbe9e7;
+            --err-ink: #a3261b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        .card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--accent);
+            border-radius: 10px;
+            padding: 28px 30px 26px;
+            box-shadow: 0 12px 32px rgba(15, 42, 71, 0.08);
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 14px;
+        }
+
+        h2 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .badge-ok {
+            background: var(--accent);
+            color: #fff;
+            padding: 5px 13px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .alert {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        .alert-sukses { background: var(--ok-bg); color: var(--ok-ink); border-left: 4px solid var(--ok-ink); }
+        .alert-error  { background: var(--err-bg); color: var(--err-ink); border-left: 4px solid var(--err-ink); }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 14px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .form-row input {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 12px;
+            font: inherit;
+            color: var(--ink);
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        .form-row input:hover { border-color: #b3c4d8; }
+
+        .form-row input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(29, 95, 168, 0.2);
+        }
+
+        .btn-simpan {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        .btn-simpan:hover { background: var(--accent-dark); }
+
+        .btn-simpan:focus-visible,
+        .btn-hapus:focus-visible {
+            outline: 3px solid rgba(29, 95, 168, 0.35);
+            outline-offset: 2px;
+        }
+
+        .table-wrap {
+            margin-top: 20px;
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--navy);
+            color: #fff;
+            text-align: left;
+            padding: 11px 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:nth-child(even) { background: var(--soft); }
+        tbody tr:hover { background: #e8f0fa; }
+
+        .btn-hapus {
+            background: #fff;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background .15s, color .15s;
+        }
+
+        .btn-hapus:hover { background: var(--accent); color: #fff; }
+
+        .footer-links {
+            margin: 20px 0 0;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .footer-links a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover { text-decoration: underline; }
+
+        @media (max-width: 520px) {
+            body { padding: 16px 12px; }
+            .card { padding: 22px 18px 20px; }
+            h2 { font-size: 20px; }
+            .btn-simpan { width: 100%; }
+        }
     </style>
 </head>
 <body>
@@ -37,22 +223,24 @@
         <button type="submit" class="btn-simpan">+ Simpan via API</button>
     </form>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Kode Buku</th>
-                <th>Judul Buku</th>
-                <th>Penulis</th>
-                <th>Stok</th>
-                <th>Aksi API</th>
-            </tr>
-        </thead>
-        <tbody id="tabelBodyBuku">
-            <tr><td colspan="5">Memuat data dari /api/buku...</td></tr>
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Kode Buku</th>
+                    <th>Judul Buku</th>
+                    <th>Penulis</th>
+                    <th>Stok</th>
+                    <th>Aksi API</th>
+                </tr>
+            </thead>
+            <tbody id="tabelBodyBuku">
+                <tr><td colspan="5">Memuat data dari /api/buku...</td></tr>
+            </tbody>
+        </table>
+    </div>
 
-    <p style="margin-top: 18px;">
+    <p class="footer-links">
         <a href="{{ url('/perpus/dashboard') }}">&laquo; Kembali ke Dashboard</a> |
         <a href="{{ url('/api/buku') }}" target="_blank">Lihat Raw JSON (/api/buku)</a>
     </p>
